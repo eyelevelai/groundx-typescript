@@ -6,6 +6,9 @@ import type * as GroundX from "../index.js";
  * Agent settings, including its LLM and prompts.
  */
 export interface WorkflowStepConfig {
+    /** Earlier results to include as labeled prompt data in the order given. */
+    inputs?: GroundX.WorkflowResultInput[] | undefined;
+    when?: GroundX.WorkflowResultCondition | undefined;
     engine?: GroundX.WorkflowEngine | undefined;
     /** The field where agent output will be saved */
     field?: WorkflowStepConfig.Field | undefined;

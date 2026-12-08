@@ -64,6 +64,8 @@ export * from "./WorkflowPrompt.js";
 export * from "./WorkflowPromptGroup.js";
 export * from "./WorkflowRequest.js";
 export * from "./WorkflowResponse.js";
+export * from "./WorkflowResultCondition.js";
+export * from "./WorkflowResultInput.js";
 export * from "./WorkflowStep.js";
 export * from "./WorkflowStepConfig.js";
 export * from "./WorkflowSteps.js";

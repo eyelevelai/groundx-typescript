@@ -3,6 +3,8 @@
 import type * as GroundX from "../index.js";
 
 export interface WorkflowRequest {
+    /** Compiled workflow contract version. Structured writes using earlier results require version 2. For YAML, omit this field and the server selects the version. */
+    metadataVersion?: number | undefined;
     chunkStrategy?: WorkflowRequest.ChunkStrategy | undefined;
     /** The name of the workflow being created. */
     name?: string | undefined;
