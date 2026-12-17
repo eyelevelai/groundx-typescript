@@ -9,7 +9,11 @@ export interface WorkflowSteps {
     "chunk-instruct"?: GroundX.WorkflowStep | undefined;
     "chunk-keys"?: GroundX.WorkflowStep | undefined;
     "chunk-summary"?: GroundX.WorkflowStep | undefined;
+    /** Check a multi-page PDF for independent documents. Set all.prompt.request to enable this step. */
+    "doc-classify"?: GroundX.WorkflowStep | undefined;
     "doc-keys"?: GroundX.WorkflowStep | undefined;
+    /** Locate and process separate documents after a positive classification. Set all.prompt.request and the required all.when condition. */
+    "doc-split"?: GroundX.WorkflowStep | undefined;
     "doc-summary"?: GroundX.WorkflowStep | undefined;
     "search-query"?: GroundX.WorkflowStep | undefined;
     "sect-instruct"?: GroundX.WorkflowStep | undefined;

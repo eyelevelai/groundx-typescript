@@ -56,6 +56,11 @@ const request: GroundX.Document = {
 };
 ```
 
+For [combined PDFs](https://docs.groundx.ai/documentation/guides/extract-data-from-documents#split-a-combined-pdf),
+check `documentParts` on `client.documents.getXray(documentId)`.
+When present, `client.documents.getExtract(documentId)` returns one object per
+document in page order. Other workflows may return an array of rows.
+
 ## Exception Handling
 
 When the API returns a non-success status code (4xx or 5xx response), a subclass of the following error

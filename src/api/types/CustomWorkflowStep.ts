@@ -6,6 +6,9 @@ import type * as GroundX from "../index.js";
  * Workflow-level custom extraction step definition. Fixed workflow steps remain under steps.
  */
 export interface CustomWorkflowStep {
+    /** Earlier results to include as labeled prompt data in the order given. */
+    inputs?: GroundX.WorkflowResultInput[] | undefined;
+    when?: GroundX.WorkflowResultCondition | undefined;
     /** Canonical lower-snake custom step name. Names are globally unique and cannot collide with fixed step names or reserved workflow metadata names. */
     name: string;
     /** Output level for the custom step. */
