@@ -889,7 +889,7 @@ await client.documents.retryFailedStage("documentId");
 <dl>
 <dd>
 
-Get the saved extraction by documentId. A split PDF returns one object per document in page order. Check documentParts in the X-Ray to distinguish split documents from workflows that return rows.
+Look up extractions for an existing document by documentId.
 </dd>
 </dl>
 </dd>
