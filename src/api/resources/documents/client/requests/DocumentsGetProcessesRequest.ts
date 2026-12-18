@@ -6,7 +6,9 @@ import type * as GroundX from "../../../../index.js";
  * @example
  *     {
  *         n: 1,
- *         status: "queued"
+ *         status: "queued",
+ *         startTime: "2024-01-15T09:30:00Z",
+ *         endTime: "2024-01-15T09:30:00Z"
  *     }
  */
 export interface DocumentsGetProcessesRequest {
@@ -14,4 +16,8 @@ export interface DocumentsGetProcessesRequest {
     n?: number | null;
     /** Return only processes with this status. */
     status?: GroundX.ProcessingStatus | null;
+    /** Return only processes created at or after this time (inclusive). */
+    startTime?: string | null;
+    /** Return only processes created before this time (exclusive). */
+    endTime?: string | null;
 }

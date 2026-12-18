@@ -315,6 +315,8 @@ await client.documents.list({
     sort: "name",
     sortOrder: "asc",
     status: "queued",
+    startTime: "2024-01-15T09:30:00Z",
+    endTime: "2024-01-15T09:30:00Z",
     nextToken: "nextToken"
 });
 
@@ -643,6 +645,8 @@ await client.documents.lookup(1, {
     sort: "name",
     sortOrder: "asc",
     status: "queued",
+    startTime: "2024-01-15T09:30:00Z",
+    endTime: "2024-01-15T09:30:00Z",
     nextToken: "nextToken"
 });
 
@@ -889,7 +893,7 @@ await client.documents.retryFailedStage("documentId");
 <dl>
 <dd>
 
-Look up extractions for an existing document by documentId.
+Get extracted data by document ID. Split PDFs return one object per document in page order. Check documentParts in X-Ray to confirm a split.
 </dd>
 </dl>
 </dd>
@@ -1032,7 +1036,9 @@ Get a list of ingest process requests, sorted from most recent to least.
 ```typescript
 await client.documents.getProcesses({
     n: 1,
-    status: "queued"
+    status: "queued",
+    startTime: "2024-01-15T09:30:00Z",
+    endTime: "2024-01-15T09:30:00Z"
 });
 
 ```

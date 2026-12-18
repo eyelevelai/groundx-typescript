@@ -11,6 +11,7 @@ describe("WorkflowsClient", () => {
         const rawResponseBody = {
             workflows: [
                 {
+                    metadataVersion: 1,
                     chunkStrategy: "element",
                     documentId: "documentId",
                     id: 1,
@@ -62,6 +63,7 @@ describe("WorkflowsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             workflow: {
+                metadataVersion: 1,
                 chunkStrategy: "element",
                 documentId: "documentId",
                 id: 1,
@@ -120,6 +122,7 @@ describe("WorkflowsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             workflow: {
+                metadataVersion: 1,
                 chunkStrategy: "element",
                 documentId: "documentId",
                 id: 1,
@@ -178,6 +181,7 @@ describe("WorkflowsClient", () => {
 
         const rawResponseBody = {
             workflow: {
+                metadataVersion: 1,
                 chunkStrategy: "element",
                 documentId: "documentId",
                 id: 1,
@@ -313,6 +317,7 @@ describe("WorkflowsClient", () => {
 
         const rawResponseBody = {
             workflow: {
+                metadataVersion: 1,
                 chunkStrategy: "element",
                 documentId: "documentId",
                 id: 1,
@@ -367,6 +372,7 @@ describe("WorkflowsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             workflow: {
+                metadataVersion: 1,
                 chunkStrategy: "element",
                 documentId: "documentId",
                 id: 1,

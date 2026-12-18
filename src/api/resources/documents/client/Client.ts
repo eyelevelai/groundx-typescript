@@ -352,6 +352,8 @@ export class DocumentsClient {
      * @param {GroundX.DocumentsListRequest} request
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link GroundX.BadRequestError}
+     *
      * @example
      *     await client.documents.list({
      *         n: 1,
@@ -359,6 +361,8 @@ export class DocumentsClient {
      *         sort: "name",
      *         sortOrder: "asc",
      *         status: "queued",
+     *         startTime: "2024-01-15T09:30:00Z",
+     *         endTime: "2024-01-15T09:30:00Z",
      *         nextToken: "nextToken"
      *     })
      */
@@ -373,13 +377,15 @@ export class DocumentsClient {
         request: GroundX.DocumentsListRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.DocumentListResponse>> {
-        const { n, filter, sort, sortOrder, status, nextToken } = request;
+        const { n, filter, sort, sortOrder, status, startTime, endTime, nextToken } = request;
         const _queryParams: Record<string, unknown> = {
             n,
             filter,
             sort: sort !== undefined ? sort : undefined,
             sortOrder: sortOrder !== undefined ? sortOrder : undefined,
             status: status !== undefined ? status : undefined,
+            startTime: startTime !== undefined ? startTime : undefined,
+            endTime: endTime !== undefined ? endTime : undefined,
             nextToken,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -413,11 +419,16 @@ export class DocumentsClient {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.GroundXError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new GroundX.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.GroundXError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/ingest/documents");
@@ -738,6 +749,8 @@ export class DocumentsClient {
      *         sort: "name",
      *         sortOrder: "asc",
      *         status: "queued",
+     *         startTime: "2024-01-15T09:30:00Z",
+     *         endTime: "2024-01-15T09:30:00Z",
      *         nextToken: "nextToken"
      *     })
      */
@@ -754,13 +767,15 @@ export class DocumentsClient {
         request: GroundX.DocumentsLookupRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.DocumentLookupResponse>> {
-        const { n, filter, sort, sortOrder, status, nextToken } = request;
+        const { n, filter, sort, sortOrder, status, startTime, endTime, nextToken } = request;
         const _queryParams: Record<string, unknown> = {
             n,
             filter,
             sort: sort !== undefined ? sort : undefined,
             sortOrder: sortOrder !== undefined ? sortOrder : undefined,
             status: status !== undefined ? status : undefined,
+            startTime: startTime !== undefined ? startTime : undefined,
+            endTime: endTime !== undefined ? endTime : undefined,
             nextToken,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -1034,7 +1049,7 @@ export class DocumentsClient {
     }
 
     /**
-     * Look up extractions for an existing document by documentId.
+     * Get extracted data by document ID. Split PDFs return one object per document in page order. Check documentParts in X-Ray to confirm a split.
      *
      * @param {string} documentId - The documentId of the document for which GroundX extract has extracted information.
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1183,10 +1198,14 @@ export class DocumentsClient {
      * @param {GroundX.DocumentsGetProcessesRequest} request
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link GroundX.BadRequestError}
+     *
      * @example
      *     await client.documents.getProcesses({
      *         n: 1,
-     *         status: "queued"
+     *         status: "queued",
+     *         startTime: "2024-01-15T09:30:00Z",
+     *         endTime: "2024-01-15T09:30:00Z"
      *     })
      */
     public getProcesses(
@@ -1200,10 +1219,12 @@ export class DocumentsClient {
         request: GroundX.DocumentsGetProcessesRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.ProcessesStatusResponse>> {
-        const { n, status } = request;
+        const { n, status, startTime, endTime } = request;
         const _queryParams: Record<string, unknown> = {
             n,
             status: status !== undefined ? status : undefined,
+            startTime: startTime !== undefined ? startTime : undefined,
+            endTime: endTime !== undefined ? endTime : undefined,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1236,11 +1257,16 @@ export class DocumentsClient {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.GroundXError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new GroundX.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.GroundXError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/ingest");

@@ -34,6 +34,8 @@ export interface DocumentDetail {
     sourceUrl?: string | undefined;
     /** GroundX-hosted stored source URL, when available. Returned by document detail only; access still requires normal document authorization. */
     hostedSourceUrl?: string | undefined;
+    /** LLM token usage for the latest run. Returned by document detail only. */
+    llmUsage?: GroundX.LlmUsage | undefined;
     status?: GroundX.ProcessingStatus | undefined;
     statusMessage?: string | undefined;
     /** Extracted text URL, if using the extract agent */

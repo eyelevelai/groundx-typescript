@@ -9,7 +9,11 @@ export interface WorkflowSteps {
     "chunk-instruct"?: GroundX.WorkflowStep | undefined;
     "chunk-keys"?: GroundX.WorkflowStep | undefined;
     "chunk-summary"?: GroundX.WorkflowStep | undefined;
+    /** Check whether a PDF contains separate documents. */
+    "doc-classify"?: GroundX.WorkflowStep | undefined;
     "doc-keys"?: GroundX.WorkflowStep | undefined;
+    /** Find and separate documents when doc-classify returns "yes". */
+    "doc-split"?: GroundX.WorkflowStep | undefined;
     "doc-summary"?: GroundX.WorkflowStep | undefined;
     "search-query"?: GroundX.WorkflowStep | undefined;
     "sect-instruct"?: GroundX.WorkflowStep | undefined;

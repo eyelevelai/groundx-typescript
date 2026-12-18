@@ -10,6 +10,8 @@ import type * as GroundX from "../../../../index.js";
  *         sort: "name",
  *         sortOrder: "asc",
  *         status: "queued",
+ *         startTime: "2024-01-15T09:30:00Z",
+ *         endTime: "2024-01-15T09:30:00Z",
  *         nextToken: "nextToken"
  *     }
  */
@@ -24,6 +26,10 @@ export interface DocumentsLookupRequest {
     sortOrder?: GroundX.SortOrder | null;
     /** Return only documents with this status. */
     status?: GroundX.ProcessingStatus | null;
-    /** Pass nextToken from the previous response to get the next page of up to n documents. */
+    /** Return only documents created at or after this time (inclusive). */
+    startTime?: string | null;
+    /** Return only documents created before this time (exclusive). */
+    endTime?: string | null;
+    /** Pass nextToken from the previous response to get the next page of up to n documents. The page keeps the startTime and endTime range of the first request. */
     nextToken?: string | null;
 }

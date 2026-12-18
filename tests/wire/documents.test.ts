@@ -668,7 +668,7 @@ describe("DocumentsClient", () => {
         }).rejects.toThrow(GroundX.ServiceUnavailableError);
     });
 
-    test("list", async () => {
+    test("list (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new GroundXClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
@@ -691,6 +691,24 @@ describe("DocumentsClient", () => {
                     searchData: { key: "value" },
                     sourceUrl: "sourceUrl",
                     hostedSourceUrl: "hostedSourceUrl",
+                    llmUsage: {
+                        stages: {
+                            translation: { status: "measured" },
+                            summary: { status: "measured" },
+                            extraction: { status: "measured" },
+                        },
+                        models: [
+                            {
+                                model: "model",
+                                keySource: "platform",
+                                calls: 1,
+                                inputTokens: 1,
+                                outputTokens: 1,
+                                cacheReadTokens: 1,
+                                cacheWriteTokens: 1,
+                            },
+                        ],
+                    },
                     status: "queued",
                     statusMessage: "statusMessage",
                     textUrl: "textUrl",
@@ -714,9 +732,30 @@ describe("DocumentsClient", () => {
             sort: "name",
             sortOrder: "asc",
             status: "queued",
+            startTime: "2024-01-15T09:30:00Z",
+            endTime: "2024-01-15T09:30:00Z",
             nextToken: "nextToken",
         });
         expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new GroundXClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/ingest/documents")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.documents.list();
+        }).rejects.toThrow(GroundX.BadRequestError);
     });
 
     test("update (1)", async () => {
@@ -1274,6 +1313,24 @@ describe("DocumentsClient", () => {
                     searchData: { key: "value" },
                     sourceUrl: "sourceUrl",
                     hostedSourceUrl: "hostedSourceUrl",
+                    llmUsage: {
+                        stages: {
+                            translation: { status: "measured" },
+                            summary: { status: "measured" },
+                            extraction: { status: "measured" },
+                        },
+                        models: [
+                            {
+                                model: "model",
+                                keySource: "platform",
+                                calls: 1,
+                                inputTokens: 1,
+                                outputTokens: 1,
+                                cacheReadTokens: 1,
+                                cacheWriteTokens: 1,
+                            },
+                        ],
+                    },
                     status: "queued",
                     statusMessage: "statusMessage",
                     textUrl: "textUrl",
@@ -1299,6 +1356,8 @@ describe("DocumentsClient", () => {
             sort: "name",
             sortOrder: "asc",
             status: "queued",
+            startTime: "2024-01-15T09:30:00Z",
+            endTime: "2024-01-15T09:30:00Z",
             nextToken: "nextToken",
         });
         expect(response).toEqual(rawResponseBody);
@@ -1372,6 +1431,24 @@ describe("DocumentsClient", () => {
                 searchData: { key: "value" },
                 sourceUrl: "sourceUrl",
                 hostedSourceUrl: "hostedSourceUrl",
+                llmUsage: {
+                    stages: {
+                        translation: { status: "measured" },
+                        summary: { status: "measured" },
+                        extraction: { status: "measured" },
+                    },
+                    models: [
+                        {
+                            model: "model",
+                            keySource: "platform",
+                            calls: 1,
+                            inputTokens: 1,
+                            outputTokens: 1,
+                            cacheReadTokens: 1,
+                            cacheWriteTokens: 1,
+                        },
+                    ],
+                },
                 status: "queued",
                 statusMessage: "statusMessage",
                 textUrl: "textUrl",
@@ -1699,6 +1776,17 @@ describe("DocumentsClient", () => {
             ],
             customDocumentOutputs: { key: { key: "value" } },
             documentPages: [{ chunks: [{}] }],
+            documentParts: [
+                {
+                    firstPage: 1,
+                    lastPage: 1,
+                    firstChunk: 1,
+                    chunkCount: 1,
+                    fileSummary: "fileSummary",
+                    fileKeywords: "fileKeywords",
+                    customDocumentOutputs: { key: { key: "value" } },
+                },
+            ],
         };
 
         server
@@ -1751,7 +1839,7 @@ describe("DocumentsClient", () => {
         }).rejects.toThrow(GroundX.UnauthorizedError);
     });
 
-    test("getProcesses", async () => {
+    test("getProcesses (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new GroundXClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
@@ -1764,8 +1852,23 @@ describe("DocumentsClient", () => {
         const response = await client.documents.getProcesses({
             n: 1,
             status: "queued",
+            startTime: "2024-01-15T09:30:00Z",
+            endTime: "2024-01-15T09:30:00Z",
         });
         expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getProcesses (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new GroundXClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/v1/ingest").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.documents.getProcesses();
+        }).rejects.toThrow(GroundX.BadRequestError);
     });
 
     test("fileLink (1)", async () => {
