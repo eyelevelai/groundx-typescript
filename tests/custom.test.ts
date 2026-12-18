@@ -381,21 +381,19 @@ describe("legacy bucket responses", () => {
 });
 
 it("sends conditional PDF steps and preserves the matching document ranges and ordered results", async () => {
-    const when: GroundX.WorkflowResultCondition = { source: "doc-classify", field: "combined", equals: "yes" };
-    const request: GroundX.WorkflowRequest = {
-        name: "PDF statements",
-        steps: {
-            "doc-classify": { all: { prompt: { request: { prompt: "Return combined as yes, no or uncertain." } } } },
-            "doc-split": {
-                all: {
-                    when,
-                    engine: { maxImages: 7 },
-                    prompt: { request: { prompt: "Return document start pages." } },
-                },
+    const steps = {
+        "doc-summary": { all: { prompt: { request: { prompt: "Summarize each statement." } } } },
+        "doc-classify": { all: { prompt: { request: { prompt: "Return combined as yes, no or uncertain." } } } },
+        "doc-split": {
+            all: {
+                when: { source: "doc-classify", field: "combined", equals: "yes" },
+                engine: { maxImages: 7 },
+                prompt: { request: { prompt: "Return document start pages." } },
             },
         },
     };
-    const documentParts: GroundX.DocumentXrayPart[] = [
+    const request: GroundX.WorkflowRequest = { name: "PDF statements", steps };
+    const documentParts = [
         { firstPage: 2, lastPage: 3, firstChunk: 1, chunkCount: 4 },
         { firstPage: 4, lastPage: 6, firstChunk: 5, chunkCount: 3 },
     ];
@@ -411,7 +409,7 @@ it("sends conditional PDF steps and preserves the matching document ranges and o
     const client = new GroundXClient({ apiKey: "test-key", baseUrl: "https://api.test", fetch: mockFetch });
     const { workflow } = await client.workflows.create(request);
     expect(JSON.parse(String(mockFetch.mock.calls[0][1]?.body))).toEqual(request);
-    expect(workflow.steps?.["doc-split"]?.all?.when).toEqual(when);
+    expect(workflow.steps).toEqual(steps);
     expect((await client.documents.getXray("bill")).documentParts).toEqual(documentParts);
     expect(await client.documents.getExtract("bill")).toEqual(results);
 });

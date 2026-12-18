@@ -6,8 +6,6 @@ import type * as GroundX from "../index.js";
  * Workflow information
  */
 export interface WorkflowDetail {
-    /** Version 2 supports conditions and inputs from earlier steps. */
-    metadataVersion?: number | undefined;
     chunkStrategy?: WorkflowDetail.ChunkStrategy | undefined;
     /** The documentId associated with the workflow */
     documentId?: string | undefined;
