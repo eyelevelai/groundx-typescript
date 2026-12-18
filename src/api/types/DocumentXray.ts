@@ -9,7 +9,7 @@ export interface DocumentXray {
     chunks?: GroundX.DocumentXrayChunk[] | undefined;
     customDocumentOutputs?: GroundX.CustomWorkflowOutputMap | undefined;
     documentPages?: GroundX.DocumentXrayPage[] | undefined;
-    /** Present only for a confirmed split. Lists documents in page order and excludes any shared cover pages. */
+    /** Split documents in page order, excluding shared covers. */
     documentParts?: GroundX.DocumentXrayPart[] | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

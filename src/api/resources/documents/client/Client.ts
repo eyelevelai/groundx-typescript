@@ -1034,7 +1034,7 @@ export class DocumentsClient {
     }
 
     /**
-     * Get the saved extraction by documentId. A split PDF returns one object per document in page order. Check documentParts in the X-Ray to distinguish split documents from workflows that return rows.
+     * Get extracted data by document ID. Split PDFs return one object per document in page order. Check documentParts in X-Ray to confirm a split.
      *
      * @param {string} documentId - The documentId of the document for which GroundX extract has extracted information.
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -3,16 +3,16 @@
 import type * as GroundX from "../index.js";
 
 /**
- * One document in a combined PDF, with its own summary and workflow outputs.
+ * One document in a split PDF.
  */
 export interface DocumentXrayPart {
-    /** First page in the original PDF, counting from 1. */
+    /** Start page in the original PDF (1-based). */
     firstPage: number;
-    /** Last page in the original PDF, inclusive. */
+    /** Last page, inclusive. */
     lastPage: number;
-    /** Zero-based index of the first entry in the top-level chunks array for this document. */
+    /** Zero-based index in the top-level chunks array. */
     firstChunk: number;
-    /** Number of consecutive top-level chunks for this document. */
+    /** Number of consecutive chunks. */
     chunkCount: number;
     fileSummary?: string | undefined;
     fileKeywords?: string | undefined;
