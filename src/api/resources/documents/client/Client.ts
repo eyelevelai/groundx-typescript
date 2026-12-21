@@ -347,7 +347,7 @@ export class DocumentsClient {
     }
 
     /**
-     * lookup all documents across all resources which are currently on GroundX
+     * List documents across all buckets in your account.
      *
      * @param {GroundX.DocumentsListRequest} request
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -363,6 +363,7 @@ export class DocumentsClient {
      *         status: "queued",
      *         startTime: "2024-01-15T09:30:00Z",
      *         endTime: "2024-01-15T09:30:00Z",
+     *         documentIds: ["documentIds"],
      *         nextToken: "nextToken"
      *     })
      */
@@ -377,7 +378,7 @@ export class DocumentsClient {
         request: GroundX.DocumentsListRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.DocumentListResponse>> {
-        const { n, filter, sort, sortOrder, status, startTime, endTime, nextToken } = request;
+        const { n, filter, sort, sortOrder, status, startTime, endTime, documentIds, nextToken } = request;
         const _queryParams: Record<string, unknown> = {
             n,
             filter,
@@ -386,6 +387,7 @@ export class DocumentsClient {
             status: status !== undefined ? status : undefined,
             startTime: startTime !== undefined ? startTime : undefined,
             endTime: endTime !== undefined ? endTime : undefined,
+            documentIds,
             nextToken,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -406,6 +408,7 @@ export class DocumentsClient {
             queryString: core.url
                 .queryBuilder()
                 .addMany(_queryParams)
+                .add("documentIds", _queryParams.documentIds, { style: "comma" })
                 .mergeAdditional(requestOptions?.queryParams)
                 .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,

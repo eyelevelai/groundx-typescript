@@ -12,6 +12,7 @@ import type * as GroundX from "../../../../index.js";
  *         status: "queued",
  *         startTime: "2024-01-15T09:30:00Z",
  *         endTime: "2024-01-15T09:30:00Z",
+ *         documentIds: ["documentIds"],
  *         nextToken: "nextToken"
  *     }
  */
@@ -30,6 +31,8 @@ export interface DocumentsListRequest {
     startTime?: string | null;
     /** Return only documents created before this time (exclusive). */
     endTime?: string | null;
-    /** Pass nextToken from the previous response to get the next page of up to n documents. The page keeps the startTime and endTime range of the first request. */
+    /** Filter by 1 to 100 comma-separated document UUIDs. Missing or inaccessible documents are skipped. */
+    documentIds?: (string | null) | (string | null)[];
+    /** Pass the token from the previous response to get the next page with the same filters. */
     nextToken?: string | null;
 }

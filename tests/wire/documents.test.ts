@@ -734,6 +734,7 @@ describe("DocumentsClient", () => {
             status: "queued",
             startTime: "2024-01-15T09:30:00Z",
             endTime: "2024-01-15T09:30:00Z",
+            documentIds: ["documentIds"],
             nextToken: "nextToken",
         });
         expect(response).toEqual(rawResponseBody);

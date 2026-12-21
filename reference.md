@@ -294,7 +294,7 @@ await client.documents.crawlWebsite({
 <dl>
 <dd>
 
-lookup all documents across all resources which are currently on GroundX
+List documents across all buckets in your account.
 </dd>
 </dl>
 </dd>
@@ -317,6 +317,7 @@ await client.documents.list({
     status: "queued",
     startTime: "2024-01-15T09:30:00Z",
     endTime: "2024-01-15T09:30:00Z",
+    documentIds: ["documentIds"],
     nextToken: "nextToken"
 });
 
