@@ -7,7 +7,7 @@ import * as core from "../../../../core/index.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as GroundX from "../../../index.js";
+import * as GroundX from "../../../index.js";
 
 export declare namespace WorkflowsClient {
     export type Options = BaseClientOptions;
@@ -192,6 +192,102 @@ export class WorkflowsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/workflow/validate");
+    }
+
+    /**
+     * Test one custom extraction step against a completed document's saved X-Ray. Replay requires account access and a supported GroundX engine. It leaves the workflow and final extraction unchanged. Disable automatic retries for this call because a timeout can occur after the model runs.
+     *
+     * @param {GroundX.WorkflowReplayRequest} request
+     * @param {WorkflowsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link GroundX.BadRequestError}
+     * @throws {@link GroundX.UnauthorizedError}
+     * @throws {@link GroundX.ForbiddenError}
+     * @throws {@link GroundX.NotFoundError}
+     * @throws {@link GroundX.ConflictError}
+     * @throws {@link GroundX.TooManyRequestsError}
+     * @throws {@link GroundX.BadGatewayError}
+     * @throws {@link GroundX.ServiceUnavailableError}
+     * @throws {@link GroundX.GatewayTimeoutError}
+     *
+     * @example
+     *     await client.workflows.replay({
+     *         documentId: "documentId",
+     *         yaml: "yaml",
+     *         step: "step",
+     *         chunkIndices: [1]
+     *     })
+     */
+    public replay(
+        request: GroundX.WorkflowReplayRequest,
+        requestOptions?: WorkflowsClient.RequestOptions,
+    ): core.HttpResponsePromise<GroundX.WorkflowReplayResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__replay(request, requestOptions));
+    }
+
+    private async __replay(
+        request: GroundX.WorkflowReplayRequest,
+        requestOptions?: WorkflowsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<GroundX.WorkflowReplayResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.GroundXEnvironment.Default,
+                "v1/workflow/replay",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as GroundX.WorkflowReplayResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new GroundX.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new GroundX.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new GroundX.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new GroundX.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new GroundX.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new GroundX.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new GroundX.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new GroundX.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new GroundX.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.GroundXError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/workflow/replay");
     }
 
     /**

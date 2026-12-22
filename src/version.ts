@@ -1,1 +1,1 @@
-export const SDK_VERSION = "4.2.4";
+export const SDK_VERSION = "4.2.5";

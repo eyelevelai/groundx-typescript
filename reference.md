@@ -2362,6 +2362,74 @@ await client.workflows.validate({});
 </dl>
 </details>
 
+<details><summary><code>client.workflows.<a href="/src/api/resources/workflows/client/Client.ts">replay</a>({ ...params }) -> GroundX.WorkflowReplayResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Test one custom extraction step against a completed document's saved X-Ray. Replay requires account access and a supported GroundX engine. It leaves the workflow and final extraction unchanged. Disable automatic retries for this call because a timeout can occur after the model runs.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.workflows.replay({
+    documentId: "documentId",
+    yaml: "yaml",
+    step: "step",
+    chunkIndices: [1]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GroundX.WorkflowReplayRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkflowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.workflows.<a href="/src/api/resources/workflows/client/Client.ts">getAccount</a>() -> GroundX.WorkflowResponse</code></summary>
 <dl>
 <dd>
