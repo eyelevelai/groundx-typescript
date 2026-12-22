@@ -16,6 +16,6 @@ export class BadGatewayError extends errors.GroundXError {
             Error.captureStackTrace(this, this.constructor);
         }
 
-        this.name = this.constructor.name;
+        this.name = "BadGatewayError";
     }
 }

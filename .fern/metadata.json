@@ -1,7 +1,7 @@
 {
     "cliVersion": "5.201.0",
     "generatorName": "fernapi/fern-typescript-node-sdk",
-    "generatorVersion": "3.69.0",
+    "generatorVersion": "3.77.2",
     "generatorConfig": {
         "namespaceExport": "GroundX",
         "allowCustomFetcher": true,
@@ -12,10 +12,10 @@
             "url-join": ">=5.0.0"
         }
     },
-    "originGitCommit": "e90d15aae0afb75566f20d6cdc0666da85239f22",
+    "originGitCommit": "5dd34c9a46f050ff3029c33374a5145589163d6f",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "4.2.5",
+    "requestedVersion": "4.2.6",
     "ciProvider": "github",
-    "sdkVersion": "4.2.5"
+    "sdkVersion": "4.2.6"
 }
