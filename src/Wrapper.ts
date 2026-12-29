@@ -83,6 +83,8 @@ class DocumentsClient extends FernDocumentsClient {
     }
 }
 
+export type { DocumentsClient };
+
 export class GroundXClient extends FernClient {
     protected declare _documents: DocumentsClient | undefined;
 
