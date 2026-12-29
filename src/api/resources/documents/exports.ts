@@ -58,6 +58,7 @@ export class DocumentsClient extends FernDocumentsClient {
         if (request.format) params.queryParams = { ...params.queryParams, format: request.format };
         if (request.format !== "parquet") return get.call(this, id, params, params);
 
+        params.headers = { Accept: "application/octet-stream", ...params.headers };
         const fetcher = this._options.fetcher ?? core.fetcher;
         const client = new FernDocumentsClient({
             ...this._options,

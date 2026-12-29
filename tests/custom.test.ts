@@ -419,10 +419,12 @@ it.each(["root", "documents"])("downloads Parquet and preserves request options 
     const bytes = new Uint8Array([80, 65, 82, 49, 255, 0, 80, 65, 82, 49]);
     const mockFetch = vi.fn<typeof fetch>(async (input, init) => {
         const url = new URL(String(input));
-        expect(new Headers(init?.headers).get("X-Customer-Key")).toBe("selected");
+        const headers = new Headers(init?.headers);
+        expect(headers.get("X-Customer-Key")).toBe("selected");
         if (url.pathname.endsWith("/missing")) return Response.json({ message: "unauthorized" }, { status: 401 });
         if (!url.search) return Response.json({ fileName: "bill.pdf" });
         expect(url.search).toBe("?format=parquet");
+        expect(headers.get("Accept")).toBe("application/octet-stream");
         return new Response(bytes, { headers: { "Content-Type": "application/vnd.apache.parquet" } });
     });
     const config: DocumentsClient.Options = { apiKey: "test-key", baseUrl: "https://api.test", fetch: mockFetch };
