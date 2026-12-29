@@ -2,7 +2,7 @@ import fs from "fs";
 import os from "os";
 
 import { GroundXClient as FernClient } from "./Client";
-import { DocumentsClient } from "./api/resources/documents/exports";
+import { DocumentsClient } from "./DocumentsClient";
 
 import * as GroundX from "./api/index";
 import * as core from "./core";

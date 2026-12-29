@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GroundX } from "../src";
 import { GroundXClient } from "../src/Wrapper";
-import { DocumentsClient } from "../src/api/resources/documents/exports";
+import { DocumentsClient } from "../src/DocumentsClient";
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ServiceUnavailableError, UnauthorizedError, type FileUploadResponse, type FileUploadRequest } from "../src/api";
 
 const reservation: FileUploadResponse = {
