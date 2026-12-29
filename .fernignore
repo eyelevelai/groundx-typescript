@@ -1,6 +1,5 @@
 # Specify files that shouldn't be modified by Fern
 src/Wrapper.ts
-src/DocumentsClient.ts
 src/index.ts
 README.md
 CONTRIBUTING.md

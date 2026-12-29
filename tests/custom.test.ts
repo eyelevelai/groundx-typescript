@@ -4,7 +4,6 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GroundX } from "../src";
 import { GroundXClient } from "../src/Wrapper";
-import { DocumentsClient } from "../src/DocumentsClient";
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ServiceUnavailableError, UnauthorizedError, type FileUploadResponse, type FileUploadRequest } from "../src/api";
 
 const reservation: FileUploadResponse = {
@@ -415,7 +414,7 @@ it("sends conditional PDF steps and preserves the matching document ranges and o
     expect(await client.documents.getExtract("bill")).toEqual(results);
 });
 
-it.each(["root", "documents"])("downloads Parquet and preserves request options through %s", async (entry) => {
+it.each(["client", "request"])("downloads Parquet and preserves %s headers", async (entry) => {
     const bytes = new Uint8Array([80, 65, 82, 49, 255, 0, 80, 65, 82, 49]);
     const mockFetch = vi.fn<typeof fetch>(async (input, init) => {
         const url = new URL(String(input));
@@ -427,9 +426,14 @@ it.each(["root", "documents"])("downloads Parquet and preserves request options 
         expect(headers.get("Accept")).toBe("application/octet-stream");
         return new Response(bytes, { headers: { "Content-Type": "application/vnd.apache.parquet" } });
     });
-    const config: DocumentsClient.Options = { apiKey: "test-key", baseUrl: "https://api.test", fetch: mockFetch };
-    const documents = entry === "root" ? new GroundXClient(config).documents : new DocumentsClient(config);
-    const options: DocumentsClient.RequestOptions = { headers: { "X-Customer-Key": "selected" } };
+    const headers = { "X-Customer-Key": "selected" };
+    const { documents } = new GroundXClient({
+        apiKey: "test-key",
+        baseUrl: "https://api.test",
+        fetch: mockFetch,
+        headers: entry === "client" ? headers : undefined,
+    });
+    const options = entry === "request" ? { headers } : {};
     expect((await documents.getXray("bill", options)).fileName).toBe("bill.pdf");
     const xray = await documents.getXray("bill", { format: "parquet" }, options);
     const extract = await documents.getExtract("bill", { format: "parquet" }, options);
