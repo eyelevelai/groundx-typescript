@@ -413,3 +413,33 @@ it("sends conditional PDF steps and preserves the matching document ranges and o
     expect((await client.documents.getXray("bill")).documentParts).toEqual(documentParts);
     expect(await client.documents.getExtract("bill")).toEqual(results);
 });
+
+it.each(["client", "request"])("downloads Parquet and preserves %s headers", async (entry) => {
+    const bytes = new Uint8Array([80, 65, 82, 49, 255, 0, 80, 65, 82, 49]);
+    const mockFetch = vi.fn<typeof fetch>(async (input, init) => {
+        const url = new URL(String(input));
+        const headers = new Headers(init?.headers);
+        expect(headers.get("X-Customer-Key")).toBe("selected");
+        if (url.pathname.endsWith("/missing")) return Response.json({ message: "unauthorized" }, { status: 401 });
+        if (!url.search) return Response.json({ fileName: "bill.pdf" });
+        expect(url.search).toBe("?format=parquet");
+        expect(headers.get("Accept")).toBe("application/octet-stream");
+        return new Response(bytes, { headers: { "Content-Type": "application/vnd.apache.parquet" } });
+    });
+    const headers = { "X-Customer-Key": "selected" };
+    const { documents } = new GroundXClient({
+        apiKey: "test-key",
+        baseUrl: "https://api.test",
+        fetch: mockFetch,
+        headers: entry === "client" ? headers : undefined,
+    });
+    const options = entry === "request" ? { headers } : {};
+    expect((await documents.getXray("bill", options)).fileName).toBe("bill.pdf");
+    const xray = await documents.getXray("bill", { format: "parquet" }, options);
+    const extract = await documents.getExtract("bill", { format: "parquet" }, options);
+    expect(String(mockFetch.mock.calls[1][0])).toBe("https://api.test/v1/ingest/document/xray/bill?format=parquet");
+    expect(String(mockFetch.mock.calls[2][0])).toBe("https://api.test/v1/ingest/document/extract/bill?format=parquet");
+    expect(new Uint8Array(await xray.arrayBuffer())).toEqual(bytes);
+    expect(new Uint8Array(await extract.arrayBuffer())).toEqual(bytes);
+    await expect(documents.getExtract("missing", { format: "parquet" }, options)).rejects.toBeInstanceOf(UnauthorizedError);
+});
