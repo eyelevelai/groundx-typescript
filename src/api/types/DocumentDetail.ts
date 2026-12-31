@@ -16,6 +16,8 @@ export interface DocumentDetail {
     /** Unique system generated ID for the document */
     documentId: string;
     extractionProvenance?: GroundX.ExtractionProvenance | undefined;
+    /** Whether GroundX selected this document for manual extraction (omitted if unknown). Check `extractionReady` to see if the results are available. */
+    manualExtraction?: boolean | undefined;
     /** Whether the current run's final extraction was published after required review and transformations. Null means saved evidence cannot confirm publication. */
     extractionReady?: boolean | undefined;
     /** Whether the document can currently restart its failed HTTP callback. Returned by document detail only. GroundX rechecks eligibility when retry is requested. */

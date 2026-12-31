@@ -882,7 +882,7 @@ await client.documents.retryFailedStage("documentId");
 </dl>
 </details>
 
-<details><summary><code>client.documents.<a href="/src/api/resources/documents/client/Client.ts">getExtract</a>(documentId) -> GroundX.DocumentsGetExtractResponse</code></summary>
+<details><summary><code>client.documents.<a href="/src/api/resources/documents/client/Client.ts">getExtract</a>(documentId, { ...params }) -> GroundX.DocumentsGetExtractResponse</code></summary>
 <dl>
 <dd>
 
@@ -894,7 +894,7 @@ await client.documents.retryFailedStage("documentId");
 <dl>
 <dd>
 
-Get extracted data by document ID. Split PDFs return one object per document in page order. Check documentParts in X-Ray to confirm a split.
+Get the fields extracted from a document as JSON (default) or Parquet.
 </dd>
 </dl>
 </dd>
@@ -909,7 +909,9 @@ Get extracted data by document ID. Split PDFs return one object per document in 
 <dd>
 
 ```typescript
-await client.documents.getExtract("documentId");
+await client.documents.getExtract("documentId", {
+    format: "json"
+});
 
 ```
 </dd>
@@ -925,7 +927,15 @@ await client.documents.getExtract("documentId");
 <dl>
 <dd>
 
-**documentId:** `string` — The documentId of the document for which GroundX extract has extracted information.
+**documentId:** `string` — The ID of the processed document.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GroundX.DocumentsGetExtractRequest` 
     
 </dd>
 </dl>
@@ -945,7 +955,7 @@ await client.documents.getExtract("documentId");
 </dl>
 </details>
 
-<details><summary><code>client.documents.<a href="/src/api/resources/documents/client/Client.ts">getXray</a>(documentId) -> GroundX.DocumentXray</code></summary>
+<details><summary><code>client.documents.<a href="/src/api/resources/documents/client/Client.ts">getXray</a>(documentId, { ...params }) -> GroundX.DocumentXray</code></summary>
 <dl>
 <dd>
 
@@ -957,7 +967,7 @@ await client.documents.getExtract("documentId");
 <dl>
 <dd>
 
-Look up X-Ray data for an existing document by documentId.
+Get a document’s X-Ray as JSON (default) or Parquet.
 </dd>
 </dl>
 </dd>
@@ -972,7 +982,9 @@ Look up X-Ray data for an existing document by documentId.
 <dd>
 
 ```typescript
-await client.documents.getXray("documentId");
+await client.documents.getXray("documentId", {
+    format: "json"
+});
 
 ```
 </dd>
@@ -988,7 +1000,15 @@ await client.documents.getXray("documentId");
 <dl>
 <dd>
 
-**documentId:** `string` — The documentId of the document for which GroundX created an X-Ray.
+**documentId:** `string` — The ID of the processed document.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GroundX.DocumentsGetXrayRequest` 
     
 </dd>
 </dl>
@@ -1088,7 +1108,7 @@ await client.documents.getProcesses({
 <dl>
 <dd>
 
-Create a temporary download link for a file, page, crop, X-Ray or extraction output you own. The link stops working at expiresAt without changing the file's policy or other URLs. The recipient may also need an API key, depending on requireAuthentication. Storage-signed links remain valid until expiry even if a policy or API key changes.
+Create a temporary download link for a file, page, crop, X-Ray or extraction output you own. The link stops working at expiresAt without changing the file's policy or other URLs. A GroundX X-Ray share includes links to the original file, page images and crops. These links have the same expiration and authentication requirement as the X-Ray. Storage-signed links remain valid until expiry even if a policy or API key changes.
 </dd>
 </dl>
 </dd>

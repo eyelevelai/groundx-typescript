@@ -1052,28 +1052,37 @@ export class DocumentsClient {
     }
 
     /**
-     * Get extracted data by document ID. Split PDFs return one object per document in page order. Check documentParts in X-Ray to confirm a split.
+     * Get the fields extracted from a document as JSON (default) or Parquet.
      *
-     * @param {string} documentId - The documentId of the document for which GroundX extract has extracted information.
+     * @param {string} documentId - The ID of the processed document.
+     * @param {GroundX.DocumentsGetExtractRequest} request
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link GroundX.BadRequestError}
      * @throws {@link GroundX.UnauthorizedError}
      *
      * @example
-     *     await client.documents.getExtract("documentId")
+     *     await client.documents.getExtract("documentId", {
+     *         format: "json"
+     *     })
      */
     public getExtract(
         documentId: string,
+        request: GroundX.DocumentsGetExtractRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): core.HttpResponsePromise<GroundX.DocumentsGetExtractResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getExtract(documentId, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getExtract(documentId, request, requestOptions));
     }
 
     private async __getExtract(
         documentId: string,
+        request: GroundX.DocumentsGetExtractRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.DocumentsGetExtractResponse>> {
+        const { format } = request;
+        const _queryParams: Record<string, unknown> = {
+            format: format !== undefined ? format : undefined,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1089,7 +1098,11 @@ export class DocumentsClient {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1124,28 +1137,37 @@ export class DocumentsClient {
     }
 
     /**
-     * Look up X-Ray data for an existing document by documentId.
+     * Get a document’s X-Ray as JSON (default) or Parquet.
      *
-     * @param {string} documentId - The documentId of the document for which GroundX created an X-Ray.
+     * @param {string} documentId - The ID of the processed document.
+     * @param {GroundX.DocumentsGetXrayRequest} request
      * @param {DocumentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link GroundX.BadRequestError}
      * @throws {@link GroundX.UnauthorizedError}
      *
      * @example
-     *     await client.documents.getXray("documentId")
+     *     await client.documents.getXray("documentId", {
+     *         format: "json"
+     *     })
      */
     public getXray(
         documentId: string,
+        request: GroundX.DocumentsGetXrayRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): core.HttpResponsePromise<GroundX.DocumentXray> {
-        return core.HttpResponsePromise.fromPromise(this.__getXray(documentId, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getXray(documentId, request, requestOptions));
     }
 
     private async __getXray(
         documentId: string,
+        request: GroundX.DocumentsGetXrayRequest = {},
         requestOptions?: DocumentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<GroundX.DocumentXray>> {
+        const { format } = request;
+        const _queryParams: Record<string, unknown> = {
+            format: format !== undefined ? format : undefined,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1161,7 +1183,11 @@ export class DocumentsClient {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1276,7 +1302,7 @@ export class DocumentsClient {
     }
 
     /**
-     * Create a temporary download link for a file, page, crop, X-Ray or extraction output you own. The link stops working at expiresAt without changing the file's policy or other URLs. The recipient may also need an API key, depending on requireAuthentication. Storage-signed links remain valid until expiry even if a policy or API key changes.
+     * Create a temporary download link for a file, page, crop, X-Ray or extraction output you own. The link stops working at expiresAt without changing the file's policy or other URLs. A GroundX X-Ray share includes links to the original file, page images and crops. These links have the same expiration and authentication requirement as the X-Ray. Storage-signed links remain valid until expiry even if a policy or API key changes.
      *
      * @param {string} documentId
      * @param {GroundX.FileLinkRequest} request

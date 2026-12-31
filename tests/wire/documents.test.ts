@@ -680,6 +680,7 @@ describe("DocumentsClient", () => {
                     created: "2024-01-15T09:30:00Z",
                     deliveryStatus: "not_configured",
                     documentId: "documentId",
+                    manualExtraction: true,
                     extractionReady: true,
                     retryAvailable: true,
                     fileName: "fileName",
@@ -1303,6 +1304,7 @@ describe("DocumentsClient", () => {
                     created: "2024-01-15T09:30:00Z",
                     deliveryStatus: "not_configured",
                     documentId: "documentId",
+                    manualExtraction: true,
                     extractionReady: true,
                     retryAvailable: true,
                     fileName: "fileName",
@@ -1421,6 +1423,7 @@ describe("DocumentsClient", () => {
                     workflowId: "workflowId",
                     workflowVersion: "workflowVersion",
                 },
+                manualExtraction: true,
                 extractionReady: true,
                 retryAvailable: true,
                 fileName: "fileName",
@@ -1725,7 +1728,9 @@ describe("DocumentsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.documents.getExtract("documentId");
+        const response = await client.documents.getExtract("documentId", {
+            format: "json",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
@@ -1798,7 +1803,9 @@ describe("DocumentsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.documents.getXray("documentId");
+        const response = await client.documents.getXray("documentId", {
+            format: "json",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 

@@ -12,10 +12,10 @@
             "url-join": ">=5.0.0"
         }
     },
-    "originGitCommit": "5dd34c9a46f050ff3029c33374a5145589163d6f",
+    "originGitCommit": "103e22cab857f36b6f01a35d1f806b408d1b9933",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "4.2.6",
+    "requestedVersion": "4.2.7",
     "ciProvider": "github",
-    "sdkVersion": "4.2.6"
+    "sdkVersion": "4.2.7"
 }
