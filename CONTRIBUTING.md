@@ -29,10 +29,12 @@ pnpm build
 
 Read the affected source, upstream Fern definition or input, downstream SDK
 consumers, shared helpers, and nearest preserved tests before editing. Reuse
-existing patterns and make the smallest sufficient change. Extend an existing
-test when it can prove a consequential regression. Add a new case only when
-that behavior is otherwise
-unprotected; keep required unit, wire, and generated-code boundaries.
+existing patterns and make the smallest sufficient change. Prefer extending
+preserved tests such as `tests/custom.test.ts` for wrapper behavior. Add a
+case when it catches a failure current assertions miss. Weigh likelihood and
+impact against setup repeated per input, including file and transport setup.
+Preserve the unit and wire checks and Fern's generation boundaries. Verify
+Vitest ran the intended cases because `vitest.config.mts` allows zero matches.
 
 Run the test suite:
 
